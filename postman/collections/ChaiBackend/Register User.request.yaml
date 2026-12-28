@@ -1,0 +1,11 @@
+$kind: http-request
+name: Register User
+method: POST
+url: '{{base_url}}/api/v1/users/register'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {}
+order: 1000
