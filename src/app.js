@@ -12,7 +12,7 @@ app.use(cors({
 app.use(express.json({ limit: "12kb" }));
 app.use(express.urlencoded({ extended: true, limit: "12kb" }));
 app.use(express.static("public"));
-app.use(cookieParser());
+app.use(cookieParser());//for accessing two way cookies req,res can be accessed using middlewares
 
 // routes import
 import userRouter from "./routes/user.routes.js";
