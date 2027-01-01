@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "ChaiBackend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "fullName",
+              "value": "Hitesh Choudhary",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "hitesh@chai.com",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "hitesh",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "123456",
+              "type": "text"
+            },
+            {
+              "key": "avatar",
+              "type": "file",
+              "src": ""
+            },
+            {
+              "key": "coverImage",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/users/register",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "users", "register"]
+        }
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"hitesh@chai.com\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/users/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "users", "login"]
+        }
+      }
+    },
+    {
+      "name": "Logout User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/users/logout",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "users", "logout"]
+        }
+      }
+    },
+    {
+      "name": "Refresh Access Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/users/refresh-token",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "users", "refresh-token"]
+        }
+      }
+    },
+    {
+      "name": "Get User Channel Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/users/c/verify_test",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "users", "c", "verify_test"]
+        }
+      }
+    },
+    {
+      "name": "Get Watch History",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/users/history",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "users", "history"]
+        }
+      }
+    }
+  ]
+}

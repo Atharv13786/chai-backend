@@ -1,0 +1,14 @@
+$kind: http-request
+name: Login User
+method: POST
+url: '{{base_url}}/api/v1/users/login'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "hitesh@chai.com",
+      "password": "123456"
+    }
+order: 2000

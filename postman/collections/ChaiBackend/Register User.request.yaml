@@ -2,10 +2,25 @@ $kind: http-request
 name: Register User
 method: POST
 url: '{{base_url}}/api/v1/users/register'
-headers:
-  Content-Type: application/json
 body:
-  type: json
-  content: |-
-    {}
+  type: formdata
+  content:
+    - type: text
+      key: fullName
+      value: Hitesh Choudhary
+    - type: text
+      key: email
+      value: hitesh@chai.com
+    - type: text
+      key: username
+      value: hitesh
+    - type: text
+      key: password
+      value: '123456'
+    - type: file
+      key: avatar
+      src: ''
+    - type: file
+      key: coverImage
+      src: ''
 order: 1000
